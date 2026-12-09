@@ -196,7 +196,7 @@ function FormContent() {
               className="flex-1 bg-emerald-600 text-white py-3.5 rounded-xl font-bold hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-200 transition-all flex justify-center items-center gap-2 shadow-sm disabled:opacity-70"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path></svg>
-              Tambah Baru (POST)
+              Tambah Barang (POST)
             </button>
             <button 
               onClick={() => handleAction('PUT')} 
