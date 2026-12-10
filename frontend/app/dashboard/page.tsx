@@ -72,12 +72,15 @@ export default function DashboardPage() {
   const paginatedItems = filteredItems.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <div className="min-h-screen bg-slate-950 flex font-sans">
+    // PERBAIKAN 1: Gunakan h-screen dan overflow-hidden di wrapper utama
+    <div className="h-screen bg-slate-950 flex font-sans overflow-hidden">
       <Sidebar isOpen={sidebarOpen} toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
       
-      <div className="flex-1 flex flex-col min-h-screen md:ml-64 transition-all duration-300">
+      {/* PERBAIKAN 2: Gunakan h-full (bukan min-h-screen) agar flexbox tidak memanjang melebihi layar */}
+      <div className="flex-1 flex flex-col h-full md:ml-64 transition-all duration-300">
         <Topbar title="Dashboard Inventaris" toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
         
+        {/* Area main ini yang akan menjadi scroll container utama */}
         <main className="flex-1 p-4 md:p-8 overflow-y-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-slide-in-up">
             <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-lg hover:border-slate-700 transition-colors group">
@@ -129,7 +132,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-slide-in-up" style={{ animationDelay: '0.1s' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             
             <div className="lg:col-span-2 bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden flex flex-col">
               <div className="p-6 border-b border-slate-800 flex flex-col xl:flex-row justify-between items-center gap-4">
@@ -169,7 +172,6 @@ export default function DashboardPage() {
               </div>
               
               <div className="overflow-x-auto flex-1">
-                {/* PERBAIKAN: Menghapus spasi/enter yang tidak perlu di dalam tag tr dan th */}
                 <table className="w-full text-left border-collapse">
                   <thead className="bg-slate-950/50 text-slate-400 text-xs uppercase tracking-wider sticky top-0">
                     <tr>
@@ -196,11 +198,11 @@ export default function DashboardPage() {
                           <td className="p-4 font-mono text-slate-500">#{id}</td>
                           <td className="p-4 font-semibold text-white">{item.nama_barang}</td>
                           <td className="p-4">
-                            <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${item.jumlah_stok > 10 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+                            <span className={`inline-flex items-center justify-center px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap ${item.jumlah_stok > 10 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
                               {item.jumlah_stok} Unit
                             </span>
                           </td>
-                          <td className="p-4 font-medium">Rp {item.harga?.toLocaleString('id-ID')}</td>
+                          <td className="p-4 font-medium whitespace-nowrap">Rp {item.harga?.toLocaleString('id-ID')}</td>
                           <td className="p-4 text-slate-400 truncate max-w-[150px]" title={item.deskripsi}>{item.deskripsi || "-"}</td>
                           <td className="p-4 text-center space-x-2">
                             <Link href={`/form?id=${id}`} className="inline-block p-2 text-slate-400 hover:text-orange-400 hover:bg-orange-400/10 rounded-lg transition-colors">
@@ -228,7 +230,8 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl flex flex-col overflow-hidden">
+            {/* PERBAIKAN 3: Sticky pada panel JSON akan berfungsi sempurna sekarang */}
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl flex flex-col overflow-hidden sticky top-0 max-h-[calc(100vh-6rem)]">
               <div className="p-4 border-b border-slate-800 bg-slate-950/50 flex items-center justify-between">
                 <span className="text-xs font-mono text-slate-400 tracking-wider">RAW JSON PREVIEW</span>
                 <div className="flex gap-1.5">
@@ -237,7 +240,7 @@ export default function DashboardPage() {
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
                 </div>
               </div>
-              <div className="p-6 overflow-auto flex-1 bg-[#0d1117]">
+              <div className="p-6 overflow-y-auto flex-1 bg-[#0d1117]">
                 {selectedItem ? (
                   <pre className="text-orange-400 font-mono text-sm leading-relaxed">
                     {JSON.stringify(selectedItem, null, 2)}
